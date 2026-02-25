@@ -1,0 +1,33 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependências (se usar npm no futuro)
+node_modules/
+
+# Build / distribuição
+dist/
+build/
+
+# Ambiente
+.env
+
+# Editor
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Cache
+.cache/
+
+# PDF gerado automaticamente (opcional)
+exports/

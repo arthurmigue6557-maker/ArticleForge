@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artigos SaaS · escrita moderna</title>
+    <!-- Fonte Inter (principal) e fallback system-ui -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- jsPDF biblioteca leve para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- NAVBAR FIXA SUPERIOR -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">✧ ArtigoStudio</div>
+            <div class="navbar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo escuro/claro">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+                <button class="btn-sm" id="saveArticleBtn" aria-label="Salvar artigo">💾 Salvar</button>
+                <button class="btn-sm" id="exportPdfBtn" aria-label="Exportar PDF">📄 PDF</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        <!-- COLUNA ESQUERDA: EDITOR -->
+        <section class="editor-panel">
+            <div class="editor-card">
+                <h2 class="panel-title">✏️ Escrever artigo</h2>
+
+                <!-- Campos obrigatórios -->
+                <div class="field-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" placeholder="Título impactante..." autocomplete="off">
+                </div>
+
+                <div class="field-group">
+                    <label for="subtitle">Subtítulo</label>
+                    <input type="text" id="subtitle" placeholder="Complemento do título">
+                </div>
+
+                <div class="field-group">
+                    <label for="description">Descrição / Resumo</label>
+                    <textarea id="description" rows="2" placeholder="Breve resumo do artigo..."></textarea>
+                </div>
+
+                <!-- Editor rico simplificado (bold, italic, underline) -->
+                <div class="field-group">
+                    <label>Corpo do artigo</label>
+                    <div class="rich-toolbar">
+                        <button type="button" id="boldBtn" class="rich-btn" title="Negrito"><b>B</b></button>
+                        <button type="button" id="italicBtn" class="rich-btn" title="Itálico"><i>I</i></button>
+                        <button type="button" id="underlineBtn" class="rich-btn" title="Sublinhado"><u>U</u></button>
+                    </div>
+                    <div id="richEditor" contenteditable="true" class="rich-editor" aria-label="Editor de texto rico"
+                        placeholder="Escreva seu artigo aqui..."></div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="author">Autor</label>
+                        <input type="text" id="author" placeholder="Seu nome">
+                    </div>
+                    <div class="field-group">
+                        <label for="date">Data</label>
+                        <input type="text" id="date" readonly>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="tags">Tags (separadas por vírgula)</label>
+                    <input type="text" id="tags" placeholder="design, tecnologia, escrita">
+                </div>
+
+                <div class="field-group">
+                    <label for="coverImage">Imagem de capa (URL)</label>
+                    <input type="url" id="coverImage" placeholder="https://...">
+                </div>
+
+                <!-- Feedback de salvamento / toast interno -->
+                <div class="status-row" id="statusMessage"></div>
+            </div>
+        </section>
+
+        <!-- COLUNA DIREITA: PREVIEW + ARTIGOS SALVOS -->
+        <section class="preview-panel">
+            <!-- PREVIEW EM TEMPO REAL -->
+            <div class="preview-card">
+                <h2 class="panel-title">🔍 Prévia ao vivo</h2>
+                <article class="preview-article" id="previewContainer">
+                    <div class="preview-header">
+                        <h1 id="previewTitle">Título do artigo</h1>
+                        <h2 id="previewSubtitle">Subtítulo</h2>
+                        <div class="preview-meta">
+                            <span id="previewAuthor">Autor</span> · <span id="previewDate">Data</span>
+                            <span class="preview-tags" id="previewTags"></span>
+                        </div>
+                    </div>
+                    <div id="previewCover" class="preview-cover"></div>
+                    <div class="preview-description" id="previewDescription"></div>
+                    <div class="preview-body" id="previewBody"></div>
+                </article>
+            </div>
+
+            <!-- LISTA DE ARTIGOS SALVOS -->
+            <div class="saved-card">
+                <h2 class="panel-title">📚 Artigos salvos</h2>
+                <div id="savedArticlesList" class="saved-list">
+                    <!-- Preenchido via JS -->
+                    <div class="skeleton-item"></div>
+                    <div class="skeleton-item"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER ELEGANTE -->
+    <footer class="footer">
+        <p>ArtigoStudio · escrita consciente · 2025</p>
+        <p class="footer-small">⌨️ editor rico · preview instantâneo · pdf sob medida</p>
+    </footer>
+
+    <!-- TOAST CONTAINER (feedback não intrusivo) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
